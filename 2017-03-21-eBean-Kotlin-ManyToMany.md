@@ -34,4 +34,10 @@ create table book (
   title                         varchar(255),
   constraint pk_book primary key (id)
 );
+
+create table book_author (
+  book_id                       bigint not null,
+  author_id                     bigint not null,
+  constraint pk_book_author primary key (book_id,author_id)
+);
 ```

@@ -1,0 +1,37 @@
+Pure example of a many-to-many mapping using eBean and Kotlin
+
+### Kotlin
+```kotlin
+@MappedSuperclass
+abstract class BaseModel {
+    @Id var id:Long = 0
+}
+
+@Entity
+class Author(@Column var name: String): BaseModel() {
+    @ManyToMany(mappedBy = "authors")
+    @JoinTable(name = "author_book_assoc")
+    val books:List<Book> = ArrayList()
+}
+
+@Entity
+class Book(@Column var title:String) : BaseModel() {
+    @ManyToMany //(mappedBy = "book")
+    val authors:List<Author> = ArrayList()
+}
+```
+
+### Generated (My)SQL
+```sql
+create table author (
+  id                            bigint auto_increment not null,
+  name                          varchar(255),
+  constraint pk_author primary key (id)
+);
+
+create table book (
+  id                            bigint auto_increment not null,
+  title                         varchar(255),
+  constraint pk_book primary key (id)
+);
+```

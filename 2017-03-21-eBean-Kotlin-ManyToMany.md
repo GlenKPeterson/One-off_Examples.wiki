@@ -2,6 +2,8 @@ Here is an example of a many-to-many mapping using eBean and Kotlin.  The idea i
 
 ### Kotlin 1.1.0
 ```kotlin
+// Puts an ID field (surrogate key) on tables that extend this.
+// Uses Ruby/Rails ActiveRecord-style thinking.
 @MappedSuperclass
 abstract class BaseModel {
     @Id var id:Long = 0
@@ -16,7 +18,7 @@ class Author(@Column var name: String): BaseModel() {
 
 @Entity
 class Book(@Column var title:String) : BaseModel() {
-    @ManyToMany //(mappedBy = "book")
+    @ManyToMany // *NOT* (mappedBy = "book") - only map one direction.
     val authors:List<Author> = ArrayList()
 }
 ```

@@ -18,7 +18,6 @@ abstract class BaseModel {
 @Entity
 class Author(@Column var name: String): BaseModel() {
     @ManyToMany(mappedBy = "authors")
-    @JoinTable(name = "author_book_assoc")
     val books:List<Book> = ArrayList()
 }
 

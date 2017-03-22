@@ -18,13 +18,13 @@ abstract class BaseModel {
 @Entity
 class Author(@Column var name: String): BaseModel() {
     @ManyToMany(mappedBy = "authors")
-    val books:List<Book> = ArrayList()
+    val books:MutableList<Book> = mutableListOf()
 }
 
 @Entity
 class Book(@Column var title:String) : BaseModel() {
     @ManyToMany // *NOT* (mappedBy = "book") - only map one direction.
-    val authors:List<Author> = ArrayList()
+    val authors:MutableList<Author> = mutableListOf()
 }
 ```
 

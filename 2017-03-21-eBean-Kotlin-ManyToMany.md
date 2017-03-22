@@ -29,7 +29,7 @@ class Book(@Column var title:String) : BaseModel() {
 }
 ```
 
-Notice that (unlike other mappings), you don't need to create or reference a BookAuthor class in Kotlin.  You can (and should) if additional fields would belong on such a class.  But if it's strictly a many-to-many mapping table, it's a very convenient shorthand to be able to say `myBook.authors()`.
+Unlike other mappings, you don't need to create or reference a BookAuthor class in Kotlin.  You can (and should) make a BookAuthor class ***if*** additional fields would belong on such a class.  But for strictly many-to-many mapping tables, it's a very convenient shorthand to be able to say `myBook.authors()`.
 
 ### Generated (My)SQL
 ```sql

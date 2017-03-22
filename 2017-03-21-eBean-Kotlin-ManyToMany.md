@@ -31,6 +31,8 @@ class Book(@Column var title:String) : BaseModel() {
 
 Unlike other mappings, you don't need to create or reference a BookAuthor class in Kotlin.  You can (and should) make a BookAuthor class ***if*** additional fields would belong on such a class.  But for pure many-to-many mapping tables, it's a very convenient shorthand to be able to say `myBook.authors()` and `someAuthor.books()`.
 
+Note that you only add the `(mappedBy=` to ***one*** side of the mapping.  The join table name puts the mappedBy side second (if you put mappedBy on Author, the table is called book_author.  If on Book, it's called author_book).
+
 ### Generated (My)SQL
 ```sql
 create table author (

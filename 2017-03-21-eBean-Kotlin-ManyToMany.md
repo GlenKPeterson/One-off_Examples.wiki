@@ -1,10 +1,10 @@
-Here is an example of a many-to-many mapping using eBean and Kotlin.  The idea is that an author can write many books and a book can have many authors.  This requires 3 database tables:
+Here is an example of a [many-to-many mapping](https://en.wikipedia.org/wiki/Many-to-many_(data_model)) using eBean and Kotlin.  The idea is that an author can write many books and a book can have many authors.  This requires 3 database tables:
 
 * **author** stores authors
 * **book** stores books
 * **book_author** associates books with authors (many-to-many mapping table).
 
-It only requires 2 Kotlin classes (BaseModel just adds a surrogate key).  Examples are tested with Kotlin 1.1.0 and eBean 8.2.1.
+It only requires 2 Kotlin classes (BaseModel just adds a [surrogate key](https://en.wikipedia.org/wiki/Surrogate_key)).  Examples are tested with Kotlin 1.1.0 and eBean 8.2.1.
 
 ### Kotlin 1.1.0
 ```kotlin

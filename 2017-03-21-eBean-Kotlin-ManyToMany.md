@@ -31,6 +31,12 @@ Unlike other mappings, you don't need to create or reference a BookAuthor class 
 
 Note that you only add the `(mappedBy=` to ***one*** side of the mapping.  The join table name puts the mappedBy side second (if you put mappedBy on Author, the table is called book_author.  If on Book, it's called author_book).
 
+To save a book/author relationship:
+```kotlin
+myAuthor.books.add(someBook)
+ebeanServer.save(myAuthor)
+```
+
 ### Generated (My)SQL
 ```sql
 create table author (

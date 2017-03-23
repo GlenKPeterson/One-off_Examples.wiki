@@ -6,7 +6,7 @@ Here is an example of a [many-to-many mapping](https://en.wikipedia.org/wiki/Man
 
 It only requires 2 Kotlin classes (BaseModel just adds a [surrogate key](https://en.wikipedia.org/wiki/Surrogate_key)).  Examples are tested with Kotlin 1.1.0 and eBean 8.2.1.
 
-### Kotlin 1.1.0
+### Kotlin
 ```kotlin
 // Puts an ID field (surrogate key) on tables that extend this.
 @MappedSuperclass

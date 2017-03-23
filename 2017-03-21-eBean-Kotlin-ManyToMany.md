@@ -9,7 +9,6 @@ It only requires 2 Kotlin classes (BaseModel just adds a [surrogate key](https:/
 ### Kotlin 1.1.0
 ```kotlin
 // Puts an ID field (surrogate key) on tables that extend this.
-// Uses Ruby/Rails ActiveRecord-style thinking.
 @MappedSuperclass
 abstract class BaseModel {
     @Id var id:Long = 0
